@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony Eli R. Rengifo | Portafolio Web</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2b2b2b;
+            --accent-yellow: #d8b61c;
+            --bg-light-grey: #f2f2f2;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: #e9ecef;
+            line-height: 1.5;
+        }
+
+        /* --- BOTÓN TRADUCTOR FLOTANTE --- */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            border: 2px solid var(--accent-yellow);
+        }
+
+        .lang-switcher i {
+            color: var(--primary-color);
+        }
+
+        .lang-switcher select {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            background-color: #fafafa;
+            padding: 40px 20px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .profile-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-yellow);
+            padding: 4px;
+            background: white;
+        }
+
+        .info-block {
+            margin-bottom: 25px;
+        }
+
+        .info-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-content {
+            background-color: var(--bg-light-grey);
+            padding: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .info-content a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .info-content a:hover {
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        .skills-box {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .skills-title {
+            background-color: var(--accent-yellow);
+            display: inline-block;
+            padding: 2px 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .skill-list {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 5px;
+        }
+
+        .skill-list li::before {
+            content: '●';
+            color: var(--accent-yellow);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            padding: 40px 40px;
+        }
+
+        .header-title {
+            background-color: var(--accent-yellow);
+            display: inline-block;
+            padding: 3px 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .roles {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .roles li {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .roles li::before {
+            content: '●';
+            color: var(--accent-yellow);
+            margin-right: 8px;
+        }
+
+        .summary {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title span {
+            background-color: var(--accent-yellow);
+            padding: 2px 8px;
+            margin-right: 5px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .company::before {
+            content: '►';
+            color: var(--accent-yellow);
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .role {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .exp-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .date-location {
+            font-size: 0.8rem;
+            color: #888;
+            text-align: right;
+            display: block;
+        }
+
+        .references-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+        }
+
+        .ref-item {
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .ref-name {
+            font-weight: bold;
+        }
+
+        .ref-role {
+            font-weight: bold;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .ref-contact {
+            margin-top: 5px;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 60px 0 0 0;
+                border-radius: 0;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .references-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .date-location {
+                text-align: left;
+                margin-top: 5px;
+            }
+
+            .lang-switcher {
+                top: 10px;
+                right: 10px;
+                padding: 5px 10px;
+            }
+        }
+
+        /* Animación Fade-in JS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="lang-switcher">
+        <i class="fas fa-globe"></i>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-container fade-in">
+                <img src="img/tony-foto.jpg" alt="Tony Eli R. Rengifo" class="profile-img">
+            </div>
+
+            <div class="info-block fade-in">
+                <div class="info-title"><i class="fas fa-map-marker-alt"></i> <span data-i18n="proc">PROCEDENCIA</span>
+                </div>
+                <div class="info-content" data-i18n="loc">Trujillo - Perú</div>
+            </div>
+
+            <div class="info-block fade-in">
+                <div class="info-title"><i class="fab fa-whatsapp"></i> <span data-i18n="cont">CONTACTO -
+                        WHATSAPP</span></div>
+                <div class="info-content">
+                    <a href="https://wa.me/51913330912" target="_blank">+51 913 330 912</a><br>
+                    <a href="https://wa.me/51932575704" target="_blank">+51 932 575 704</a>
+                </div>
+            </div>
+
+            <div class="info-block fade-in">
+                <div class="info-title"><i class="fas fa-envelope"></i> <span data-i18n="corr">CORREO</span></div>
+                <div class="info-content">
+                    <a href="mailto:rengifo.ton@gmail.com">rengifo.ton@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="info-block fade-in">
+                <div class="info-title"><i class="fas fa-briefcase"></i> <span data-i18n="port">PORTAFOLIO</span></div>
+                <div class="info-content">
+                    <a href="https://be.net/elalcachofa" target="_blank">be.net/elalcachofa</a>
+                </div>
+            </div>
+
+            <div class="info-block fade-in">
+                <div class="info-title"><i class="fas fa-video"></i> <span data-i18n="vid">VIDEOTECA</span></div>
+                <div class="info-content">
+                    <a href="https://shorturl.at/eklnT" target="_blank">shorturl.at/eklnT</a>
+                </div>
+            </div>
+
+            <div class="skills-box fade-in">
+                <div class="skills-title"><i class="fas fa-laptop-code"></i> <span data-i18n="hab">Habilidades
+                        Software</span></div>
+                <ul class="skill-list">
+                    <li>Adobe Creative Suite</li>
+                    <li>Adobe XD</li>
+                    <li>Adobe After Effects</li>
+                    <li>Adobe Illustrator</li>
+                    <li>Adobe Premier</li>
+                    <li>Adobe Photoshop</li>
+                    <li>Adobe Lightroom</li>
+                    <li>Flowmap</li>
+                    <li>Figma</li>
+                    <li>Meta Business Site</li>
+                    <li>Slack</li>
+                    <li>Microsoft Office</li>
+                    <li>Teams</li>
+                </ul>
+            </div>
+
+            <div class="skills-box fade-in">
+                <div class="skills-title"><i class="fas fa-globe"></i> <span data-i18n="idi">Idiomas</span></div>
+                <ul class="skill-list">
+                    <li><span data-i18n="esp">Español</span> <span style="float:right" data-i18n="nat">(Nativo)</span>
+                    </li>
+                    <li><span data-i18n="ing">Inglés</span> <span style="float:right" data-i18n="bas">(Básico)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="skills-box fade-in">
+                <div class="skills-title"><i class="fas fa-code"></i> <span data-i18n="gui">Guía Empírica</span></div>
+                <ul class="skill-list">
+                    <li><span data-i18n="len_html">Lenguaje HTML</span> <span style="float:right"
+                            data-i18n="bas">(Básico)</span></li>
+                    <li><span data-i18n="len_css">Lenguaje CSS</span> <span style="float:right"
+                            data-i18n="bas">(Básico)</span></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="fade-in">
+                <div class="header-title" data-i18n="cv_title">CURRICULUM VITAE</div>
+                <h1 class="name">TONY ELI<br>R. RENGIFO</h1>
+                <ul class="roles">
+                    <li data-i18n="rol1">COMUNICACIÓN SOCIAL / MARKETING DIGITAL</li>
+                    <li data-i18n="rol2">DISEÑO GRÁFICO / DISEÑO WEB</li>
+                    <li data-i18n="rol3">FOTOGRAFÍA / COMMUNITY MANAGER</li>
+                </ul>
+
+                <p class="summary" data-i18n="sum">
+                    Soy un <strong>Comunicador Social</strong> graduado de la <strong>Universidad César
+                        Vallejo</strong>, caracterizado por ser un estratega pragmático y realista, aunque con un sólido
+                    conjunto de habilidades creativas. Estoy siempre dispuesto a trabajar arduamente y tengo un fuerte
+                    deseo de aprender y compartir los conocimientos que he adquirido.
+                </p>
+            </div>
+
+            <div class="section-title fade-in" data-i18n="exp_title">
+                <span>EXPERIENCIA</span> LABORAL
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">THE FROG</div>
+                </div>
+                <div class="role" data-i18n="frog_role">Sub-Manager</div>
+                <div class="exp-desc" data-i18n="frog_desc">Liderazgo estratégico en una startup tecnológica,
+                    supervisando procesos de diseño y marketing digital.</div>
+                <div class="date-location" data-i18n="frog_date">Febrero 2026 - Actualidad</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company" data-i18n="lp_comp">LATINPAY (FINTECH)</div>
+                </div>
+                <div class="role" data-i18n="lp_role">Diseñador UX/UI / Community Manager / Diseñador Gráfico</div>
+                <div class="exp-desc" data-i18n="lp_desc">Encargado del diseño de interfaces, gestión de comunidad,
+                    diseño gráfico y de maquetas para la plataforma.</div>
+                <div class="date-location" data-i18n="lp_date">2022 - Febrero 2026 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company" data-i18n="beam_comp">BEAM (AHORA FIBRAGO+)</div>
+                </div>
+                <div class="role" data-i18n="beam_role">Diseñador & Community Manager</div>
+                <div class="exp-desc" data-i18n="beam_desc">Encargado de la gestión de comunidad y responsable directo
+                    de realizar el rebranding de la marca.</div>
+                <div class="date-location" data-i18n="beam_date">2022 - 2026 (A la par con LatinPay) | La Libertad, Perú
+                </div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">MAXELITE / SMB MARKET</div>
+                </div>
+                <div class="role" data-i18n="max_role">Diseñador Senior</div>
+                <div class="exp-desc" data-i18n="max_desc">Producción Audiovisual, Diseño Gráfico / UI - UX, Diseño Web,
+                    Community Manager.</div>
+                <div class="date-location" data-i18n="max_date">Hasta 2022 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">T-MONEY</div>
+                </div>
+                <div class="role" data-i18n="tm_role">Asistente de Marketing</div>
+                <div class="exp-desc" data-i18n="tm_desc">Producción Audiovisual, Diseño Gráfico / UI - UX, Diseño Web,
+                    Community Manager y Atención al cliente.</div>
+                <div class="date-location" data-i18n="tm_date">Enero 2020 - Diciembre 2022 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">BRENER VERA SAC</div>
+                </div>
+                <div class="role" data-i18n="bv_role">Asistente de Marketing</div>
+                <div class="exp-desc" data-i18n="bv_desc">Producción Audiovisual, Diseño Gráfico / Web, Community
+                    Manager y fotógrafo.</div>
+                <div class="date-location" data-i18n="bv_date">Enero 2020 - Diciembre 2022 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">MAKIPURA WORLD</div>
+                </div>
+                <div class="role" data-i18n="mw_role">Diseñador</div>
+                <div class="exp-desc" data-i18n="mw_desc">Creación de piezas gráficas, diseño web y edición de videos.
+                </div>
+                <div class="date-location" data-i18n="mw_date">Enero 2019 - Actualidad (Freelancer) | La Libertad, Perú
+                </div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">ORQUESTA LOS HERMANOS SILVA</div>
+                </div>
+                <div class="role" data-i18n="ohs_role">Diseñador</div>
+                <div class="exp-desc" data-i18n="ohs_desc">Diseñador de piezas gráficas en la Orquesta Los Hermanos
+                    Silva.</div>
+                <div class="date-location" data-i18n="ohs_date">Agosto 2019 - Octubre 2019 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">TIVANE SAC - SAURI</div>
+                </div>
+                <div class="role" data-i18n="tiv_role">Diseñador UI - UX / Diseñador Gráfico</div>
+                <div class="exp-desc">
+                    <ul class="skill-list" style="margin-top: 5px;">
+                        <li data-i18n="tiv_d1">Creación de la Marca Sauri y Logo</li>
+                        <li data-i18n="tiv_d2">Contenido gráfico para diseño UX – UI</li>
+                        <li data-i18n="tiv_d3">Piezas gráficas para redes sociales</li>
+                        <li data-i18n="tiv_d4">Edición de videos</li>
+                    </ul>
+                </div>
+                <div class="date-location" style="margin-top: 10px;" data-i18n="tiv_date">Diciembre 2019 - Junio 2021 |
+                    La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">TV COSMOS</div>
+                </div>
+                <div class="role" data-i18n="tvc_role">Diseño gráfico / Fotografía / Diagramación</div>
+                <div class="exp-desc">
+                    <ul class="skill-list" style="margin-top: 5px;">
+                        <li data-i18n="tvc_d1">Diseño gráfico (Web, Redes, BTL y ATL)</li>
+                        <li data-i18n="tvc_d2">Fotografía (Retoque y montaje)</li>
+                        <li data-i18n="tvc_d3">Diagramación</li>
+                        <li data-i18n="tvc_d4">Redacción SEO</li>
+                        <li data-i18n="tvc_d5">Community Manager</li>
+                    </ul>
+                </div>
+                <div class="date-location" style="margin-top: 10px;" data-i18n="tvc_date">Enero 2017 - Diciembre 2019 |
+                    La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">UCV SATELITAL</div>
+                </div>
+                <div class="role" data-i18n="ucv_role">Plataforma digital</div>
+                <div class="exp-desc" data-i18n="ucv_desc">Diseñador gráfico, edición de videos, producción y Community
+                    Manager.</div>
+                <div class="date-location" data-i18n="ucv_date">Enero 2017 - Diciembre 2017 | La Libertad, Perú</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="exp-header">
+                    <div class="company">UN DIARIO</div>
+                </div>
+                <div class="role" data-i18n="ud_role">Redactor SEO</div>
+                <div class="exp-desc" data-i18n="ud_desc">Encargado de redactar notas de prensa y diseño de miniaturas.
+                </div>
+                <div class="date-location" data-i18n="ud_date">Agosto 2016 - Diciembre 2017 | Trujillo, Perú</div>
+            </div>
+
+            <div class="section-title fade-in" style="margin-top: 40px;" data-i18n="ref_title">
+                <span style="background-color: var(--primary-color); color: var(--accent-yellow);">REFERENCIA</span>
+                LABORAL
+            </div>
+
+            <div class="references-grid fade-in">
+                <div class="ref-item">
+                    <div class="ref-name">Gerson Garagay</div>
+                    <div class="ref-role" data-i18n="ref_gar">Desarrollador Fullstack</div>
+                    <div class="ref-contact">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/51921304786" target="_blank"
+                            style="text-decoration:none; color:inherit;">+51 921 304 786</a>
+                    </div>
+                </div>
+
+                <div class="ref-item">
+                    <div class="ref-name">Maricarmen Ballena</div>
+                    <div class="ref-role" data-i18n="ref_bal">DIRECTORA - Diario Digital: "Últimas Noticias"</div>
+                    <div class="ref-contact"><i class="fas fa-phone"></i> +51 948 621 690<br><i
+                            class="fas fa-envelope"></i> mcballena@gmail.com</div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-name">Shirley Bacilio</div>
+                    <div class="ref-role" data-i18n="ref_bac">PRODUCT OWNER - T-Money / Tivane</div>
+                    <div class="ref-contact"><i class="fas fa-phone"></i> +51 991 050 291</div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-name">TVCosmos</div>
+                    <div class="ref-role" data-i18n="ref_tv1">RECURSOS HUMANOS</div>
+                    <div class="ref-contact"><i class="fas fa-phone"></i> +51(044)28 32 28<br><i
+                            class="fab fa-whatsapp"></i> +51 948 950 802<br><span data-i18n="ref_tv2">Av. Larco 1679
+                            Trujillo – Perú</span></div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-name">Diana Olavide</div>
+                    <div class="ref-role" data-i18n="ref_dia">RECURSOS HUMANOS - MaxElite</div>
+                    <div class="ref-contact"><i class="fas fa-phone"></i> +51 999 750 230</div>
+                </div>
+                <div class="ref-item">
+                    <div class="ref-name">Denis Floriano</div>
+                    <div class="ref-role" data-i18n="ref_den">JEFE DE MARKETING - T-Money / Brenner Vera</div>
+                    <div class="ref-contact"><i class="fas fa-phone"></i> +51 943 771 931<br><i
+                            class="fas fa-envelope"></i> denisfloriano8@gmail.com</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const translations = {
+            es: {
+                proc: "PROCEDENCIA", loc: "Trujillo - Perú", cont: "CONTACTO - WHATSAPP", corr: "CORREO", port: "PORTAFOLIO",
+                vid: "VIDEOTECA", hab: "Habilidades Software", idi: "Idiomas", esp: "Español", nat: "(Nativo)", ing: "Inglés",
+                bas: "(Básico)", gui: "Guía Empírica", len_html: "Lenguaje HTML", len_css: "Lenguaje CSS",
+                cv_title: "CURRICULUM VITAE", rol1: "COMUNICACIÓN SOCIAL / MARKETING DIGITAL", rol2: "DISEÑO GRÁFICO / DISEÑO WEB",
+                rol3: "FOTOGRAFÍA / COMMUNITY MANAGER",
+                sum: "Soy un <strong>Comunicador Social</strong> graduado de la <strong>Universidad César Vallejo</strong>, caracterizado por ser un estratega pragmático y realista, aunque con un sólido conjunto de habilidades creativas. Estoy siempre dispuesto a trabajar arduamente y tengo un fuerte deseo de aprender y compartir los conocimientos que he adquirido.",
+                exp_title: "<span>EXPERIENCIA</span> LABORAL",
+                frog_role: "Sub-Manager", frog_desc: "Liderazgo estratégico en una startup tecnológica, supervisando procesos de diseño y marketing digital.", frog_date: "Febrero 2026 - Actualidad",
+                lp_comp: "LATINPAY (FINTECH)", lp_role: "Diseñador UX/UI / Community Manager / Diseñador Gráfico", lp_desc: "Encargado del diseño de interfaces, gestión de comunidad, diseño gráfico y de maquetas para la plataforma.", lp_date: "2022 - Febrero 2026 | La Libertad, Perú",
+                beam_comp: "BEAM (AHORA FIBRAGO+)", beam_role: "Diseñador & Community Manager", beam_desc: "Encargado de la gestión de comunidad y responsable directo de realizar el rebranding de la marca.", beam_date: "2022 - 2026 (A la par con LatinPay) | La Libertad, Perú",
+                max_role: "Diseñador Senior", max_desc: "Producción Audiovisual, Diseño Gráfico / UI - UX, Diseño Web, Community Manager.", max_date: "Hasta 2022 | La Libertad, Perú",
+                tm_role: "Asistente de Marketing", tm_desc: "Producción Audiovisual, Diseño Gráfico / UI - UX, Diseño Web, Community Manager y Atención al cliente.", tm_date: "Enero 2020 - Diciembre 2022 | La Libertad, Perú",
+                bv_role: "Asistente de Marketing", bv_desc: "Producción Audiovisual, Diseño Gráfico / Web, Community Manager y fotógrafo.", bv_date: "Enero 2020 - Diciembre 2022 | La Libertad, Perú",
+                mw_role: "Diseñador", mw_desc: "Creación de piezas gráficas, diseño web y edición de videos.", mw_date: "Enero 2019 - Actualidad (Freelancer) | La Libertad, Perú",
+                ohs_role: "Diseñador", ohs_desc: "Diseñador de piezas gráficas en la Orquesta Los Hermanos Silva.", ohs_date: "Agosto 2019 - Octubre 2019 | La Libertad, Perú",
+                tiv_role: "Diseñador UI - UX / Diseñador Gráfico", tiv_d1: "Creación de la Marca Sauri y Logo", tiv_d2: "Contenido gráfico para diseño UX – UI", tiv_d3: "Piezas gráficas para redes sociales", tiv_d4: "Edición de videos", tiv_date: "Diciembre 2019 - Junio 2021 | La Libertad, Perú",
+                tvc_role: "Diseño gráfico / Fotografía / Diagramación", tvc_d1: "Diseño gráfico (Web, Redes, BTL y ATL)", tvc_d2: "Fotografía (Retoque y montaje)", tvc_d3: "Diagramación", tvc_d4: "Redacción SEO", tvc_d5: "Community Manager", tvc_date: "Enero 2017 - Diciembre 2019 | La Libertad, Perú",
+                ucv_role: "Plataforma digital", ucv_desc: "Diseñador gráfico, edición de videos, producción y Community Manager.", ucv_date: "Enero 2017 - Diciembre 2017 | La Libertad, Perú",
+                ud_role: "Redactor SEO", ud_desc: "Encargado de redactar notas de prensa y diseño de miniaturas.", ud_date: "Agosto 2016 - Diciembre 2017 | Trujillo, Perú",
+                ref_title: "<span style='background-color: var(--primary-color); color: var(--accent-yellow);'>REFERENCIA</span> LABORAL",
+                ref_gar: "Desarrollador Fullstack", ref_bal: "DIRECTORA - Diario Digital: \"Últimas Noticias\"", ref_bac: "PRODUCT OWNER - T-Money / Tivane", ref_tv1: "RECURSOS HUMANOS", ref_tv2: "Av. Larco 1679 Trujillo – Perú", ref_dia: "RECURSOS HUMANOS - MaxElite", ref_den: "JEFE DE MARKETING - T-Money / Brenner Vera"
+            },
+            en: {
+                proc: "LOCATION", loc: "Trujillo - Peru", cont: "CONTACT - WHATSAPP", corr: "EMAIL", port: "PORTFOLIO",
+                vid: "VIDEO LIBRARY", hab: "Software Skills", idi: "Languages", esp: "Spanish", nat: "(Native)", ing: "English",
+                bas: "(Basic)", gui: "Empirical Guide", len_html: "HTML Language", len_css: "CSS Language",
+                cv_title: "RESUME", rol1: "SOCIAL COMMUNICATION / DIGITAL MARKETING", rol2: "GRAPHIC DESIGN / WEB DESIGN",
+                rol3: "PHOTOGRAPHY / COMMUNITY MANAGER",
+                sum: "I am a <strong>Social Communicator</strong> graduated from <strong>César Vallejo University</strong>, characterized by being a pragmatic and realistic strategist, albeit with a solid set of creative skills. I am always willing to work hard and have a strong desire to learn and share the knowledge I have acquired.",
+                exp_title: "<span>WORK</span> EXPERIENCE",
+                frog_role: "Sub-Manager", frog_desc: "Strategic leadership in a tech startup, overseeing design and digital marketing processes.", frog_date: "February 2026 - Present",
+                lp_comp: "LATINPAY (FINTECH)", lp_role: "UX/UI Designer / Community Manager / Graphic Designer", lp_desc: "In charge of interface design, community management, graphic design, and mockups for the platform.", lp_date: "2022 - February 2026 | La Libertad, Peru",
+                beam_comp: "BEAM (NOW FIBRAGO+)", beam_role: "Designer & Community Manager", beam_desc: "In charge of community management and directly responsible for the brand's rebranding.", beam_date: "2022 - 2026 (Alongside LatinPay) | La Libertad, Peru",
+                max_role: "Senior Designer", max_desc: "Audiovisual Production, Graphic Design / UI - UX, Web Design, Community Manager.", max_date: "Until 2022 | La Libertad, Peru",
+                tm_role: "Marketing Assistant", tm_desc: "Audiovisual Production, Graphic Design / UI - UX, Web Design, Community Manager and Customer Service.", tm_date: "January 2020 - December 2022 | La Libertad, Peru",
+                bv_role: "Marketing Assistant", bv_desc: "Audiovisual Production, Graphic / Web Design, Community Manager and Photographer.", bv_date: "January 2020 - December 2022 | La Libertad, Peru",
+                mw_role: "Designer", mw_desc: "Creation of graphic pieces, web design and video editing.", mw_date: "January 2019 - Present (Freelancer) | La Libertad, Peru",
+                ohs_role: "Designer", ohs_desc: "Graphic piece designer for Orquesta Los Hermanos Silva.", ohs_date: "August 2019 - October 2019 | La Libertad, Peru",
+                tiv_role: "UI - UX Designer / Graphic Designer", tiv_d1: "Creation of the Sauri Brand and Logo", tiv_d2: "Graphic content for UX - UI design", tiv_d3: "Graphic pieces for social networks", tiv_d4: "Video editing", tiv_date: "December 2019 - June 2021 | La Libertad, Peru",
+                tvc_role: "Graphic design / Photography / Layout", tvc_d1: "Graphic design (Web, Networks, BTL and ATL)", tvc_d2: "Photography (Retouching and montage)", tvc_d3: "Layout", tvc_d4: "SEO Writing", tvc_d5: "Community Manager", tvc_date: "January 2017 - December 2019 | La Libertad, Peru",
+                ucv_role: "Digital Platform", ucv_desc: "Graphic designer, video editing, production and Community Manager.", ucv_date: "January 2017 - December 2017 | La Libertad, Peru",
+                ud_role: "SEO Writer", ud_desc: "In charge of writing press releases and designing thumbnails.", ud_date: "August 2016 - December 2017 | Trujillo, Peru",
+                ref_title: "<span style='background-color: var(--primary-color); color: var(--accent-yellow);'>WORK</span> REFERENCES",
+                ref_gar: "Fullstack Developer", ref_bal: "DIRECTOR - Digital Newspaper: \"Últimas Noticias\"", ref_bac: "PRODUCT OWNER - T-Money / Tivane", ref_tv1: "HUMAN RESOURCES", ref_tv2: "Av. Larco 1679 Trujillo – Peru", ref_dia: "HUMAN RESOURCES - MaxElite", ref_den: "HEAD OF MARKETING - T-Money / Brenner Vera"
+            },
+            pt: {
+                proc: "LOCALIZAÇÃO", loc: "Trujillo - Peru", cont: "CONTATO - WHATSAPP", corr: "E-MAIL", port: "PORTFÓLIO",
+                vid: "VIDEOTECA", hab: "Habilidades em Software", idi: "Idiomas", esp: "Espanhol", nat: "(Nativo)", ing: "Inglês",
+                bas: "(Básico)", gui: "Guia Empírico", len_html: "Linguagem HTML", len_css: "Linguagem CSS",
+                cv_title: "CURRICULUM VITAE", rol1: "COMUNICAÇÃO SOCIAL / MARKETING DIGITAL", rol2: "DESIGN GRÁFICO / DESIGN WEB",
+                rol3: "FOTOGRAFIA / COMMUNITY MANAGER",
+                sum: "Sou um <strong>Comunicador Social</strong> formado pela <strong>Universidade César Vallejo</strong>, caracterizado por ser um estrategista pragmático e realista, embora com um sólido conjunto de habilidades criativas. Estou sempre disposto a trabalhar duro e tenho um forte desejo de aprender e compartilhar os conhecimentos que adquiri.",
+                exp_title: "<span>EXPERIÊNCIA</span> PROFISSIONAL",
+                frog_role: "Subgerente", frog_desc: "Liderança estratégica em uma startup de tecnologia, supervisionando processos de design e marketing digital.", frog_date: "Fevereiro de 2026 - Presente",
+                lp_comp: "LATINPAY (FINTECH)", lp_role: "Designer UX/UI / Community Manager / Designer Gráfico", lp_desc: "Encarregado do design de interfaces, gestão de comunidade, design gráfico e de maquetes para a plataforma.", lp_date: "2022 - Fevereiro de 2026 | La Libertad, Peru",
+                beam_comp: "BEAM (AGORA FIBRAGO+)", beam_role: "Designer & Community Manager", beam_desc: "Encarregado da gestão de comunidade e responsável direto pelo rebranding da marca.", beam_date: "2022 - 2026 (Junto com LatinPay) | La Libertad, Peru",
+                max_role: "Designer Sênior", max_desc: "Produção Audiovisual, Design Gráfico / UI - UX, Web Design, Community Manager.", max_date: "Até 2022 | La Libertad, Peru",
+                tm_role: "Assistente de Marketing", tm_desc: "Produção Audiovisual, Design Gráfico / UI - UX, Web Design, Community Manager e Atendimento ao cliente.", tm_date: "Janeiro de 2020 - Dezembro de 2022 | La Libertad, Peru",
+                bv_role: "Assistente de Marketing", bv_desc: "Produção Audiovisual, Design Gráfico / Web, Community Manager e Fotógrafo.", bv_date: "Janeiro de 2020 - Dezembro de 2022 | La Libertad, Peru",
+                mw_role: "Designer", mw_desc: "Criação de peças gráficas, web design e edição de vídeos.", mw_date: "Janeiro de 2019 - Presente (Freelancer) | La Libertad, Peru",
+                ohs_role: "Designer", ohs_desc: "Designer de peças gráficas na Orquesta Los Hermanos Silva.", ohs_date: "Agosto de 2019 - Outubro de 2019 | La Libertad, Peru",
+                tiv_role: "Designer UI - UX / Designer Gráfico", tiv_d1: "Criação da Marca Sauri e Logo", tiv_d2: "Conteúdo gráfico para design UX – UI", tiv_d3: "Peças gráficas para redes sociais", tiv_d4: "Edição de vídeos", tiv_date: "Dezembro de 2019 - Junho de 2021 | La Libertad, Peru",
+                tvc_role: "Design gráfico / Fotografia / Diagramação", tvc_d1: "Design gráfico (Web, Redes, BTL e ATL)", tvc_d2: "Fotografia (Retoque e montagem)", tvc_d3: "Diagramação", tvc_d4: "Redação SEO", tvc_d5: "Community Manager", tvc_date: "Janeiro de 2017 - Dezembro de 2019 | La Libertad, Peru",
+                ucv_role: "Plataforma digital", ucv_desc: "Designer gráfico, edição de vídeos, produção e Community Manager.", ucv_date: "Janeiro de 2017 - Dezembro de 2017 | La Libertad, Peru",
+                ud_role: "Redator SEO", ud_desc: "Encarregado de redigir comunicados de imprensa e design de miniaturas.", ud_date: "Agosto de 2016 - Dezembro de 2017 | Trujillo, Peru",
+                ref_title: "<span style='background-color: var(--primary-color); color: var(--accent-yellow);'>REFERÊNCIAS</span> PROFISSIONAIS",
+                ref_gar: "Desenvolvedor Fullstack", ref_bal: "DIRETORA - Jornal Digital: \"Últimas Noticias\"", ref_bac: "PRODUCT OWNER - T-Money / Tivane", ref_tv1: "RECURSOS HUMANOS", ref_tv2: "Av. Larco 1679 Trujillo – Peru", ref_dia: "RECURSOS HUMANOS - MaxElite", ref_den: "CHEFE DE MARKETING - T-Money / Brenner Vera"
+            },
+            ja: {
+                proc: "出身地", loc: "トルヒーリョ - ペルー", cont: "連絡先 - WHATSAPP", corr: "メール", port: "ポートフォリオ",
+                vid: "ビデオライブラリ", hab: "ソフトウェアスキル", idi: "言語", esp: "スペイン語", nat: "(ネイティブ)", ing: "英語",
+                bas: "(基本)", gui: "経験的ガイド", len_html: "HTML言語", len_css: "CSS言語",
+                cv_title: "履歴書", rol1: "社会的コミュニケーション / デジタルマーケティング", rol2: "グラフィックデザイン / ウェブデザイン",
+                rol3: "写真撮影 / コミュニティマネージャー",
+                sum: "私は<strong>セサル・バジェホ大学</strong>を卒業した<strong>ソーシャルコミュニケーター</strong>です。実践的で現実的な戦略家でありながら、確かな創造的スキルを持っています。常に熱心に働く意欲があり、学んだ知識を共有し、さらに学ぶことに強い意欲を持っています。",
+                exp_title: "<span>職歴</span>",
+                frog_role: "サブマネージャー", frog_desc: "テクノロジースタートアップの戦略的リーダーシップ。デザインおよびデジタルマーケティングプロセスを統括。", frog_date: "2026年2月 - 現在",
+                lp_comp: "LATINPAY (フィンテック)", lp_role: "UX/UIデザイナー / コミュニティマネージャー / グラフィックデザイナー", lp_desc: "プラットフォームのインターフェースデザイン、コミュニティ管理、グラフィックデザイン、モックアップを担当。", lp_date: "2022年 - 2026年2月 | ラ・リベルタ、ペルー",
+                beam_comp: "BEAM (現FIBRAGO+)", beam_role: "デザイナー ＆ コミュニティマネージャー", beam_desc: "コミュニティ管理とブランドのリブランディングを直接担当。", beam_date: "2022年 - 2026年 (LatinPayと並行) | ラ・リベルタ、ペルー",
+                max_role: "シニアデザイナー", max_desc: "オーディオビジュアル制作、グラフィックデザイン / UI - UX、ウェブデザイン、コミュニティマネージャー。", max_date: "2022年まで | ラ・リベルタ、ペルー",
+                tm_role: "マーケティングアシスタント", tm_desc: "オーディオビジュアル制作、グラフィック/UI-UXデザイン、ウェブデザイン、コミュニティマネージャー、カスタマーサービス。", tm_date: "2020年1月 - 2022年12月 | ラ・リベルタ、ペルー",
+                bv_role: "マーケティングアシスタント", bv_desc: "オーディオビジュアル制作、グラフィック/ウェブデザイン、コミュニティマネージャー、フォトグラファー。", bv_date: "2020年1月 - 2022年12月 | ラ・リベルタ、ペルー",
+                mw_role: "デザイナー", mw_desc: "グラフィック作品の作成、ウェブデザイン、ビデオ編集。", mw_date: "2019年1月 - 現在 (フリーランス) | ラ・リベルタ、ペルー",
+                ohs_role: "デザイナー", ohs_desc: "Orquesta Los Hermanos Silvaのグラフィック作品デザイナー。", ohs_date: "2019年8月 - 2019年10月 | ラ・リベルタ、ペルー",
+                tiv_role: "UI - UXデザイナー / グラフィックデザイナー", tiv_d1: "Sauriブランドとロゴの作成", tiv_d2: "UX - UIデザインのグラフィックコンテンツ", tiv_d3: "SNS用グラフィック作成", tiv_d4: "動画編集", tiv_date: "2019年12月 - 2021年6月 | ラ・リベルタ、ペルー",
+                tvc_role: "グラフィックデザイン / 写真撮影 / レイアウト", tvc_d1: "グラフィックデザイン (Web、SNS、BTL、ATL)", tvc_d2: "写真 (レタッチと合成)", tvc_d3: "レイアウト", tvc_d4: "SEOライティング", tvc_d5: "コミュニティマネージャー", tvc_date: "2017年1月 - 2019年12月 | ラ・リベルタ、ペルー",
+                ucv_role: "デジタルプラットフォーム", ucv_desc: "グラフィックデザイナー、ビデオ編集、制作、コミュニティマネージャー。", ucv_date: "2017年1月 - 2017年12月 | ラ・リベルタ、ペルー",
+                ud_role: "SEOライター", ud_desc: "プレスリリースの執筆とサムネイルのデザインを担当。", ud_date: "2016年8月 - 2017年12月 | トルヒーリョ、ペルー",
+                ref_title: "<span style='background-color: var(--primary-color); color: var(--accent-yellow);'>推薦人</span>",
+                ref_gar: "フルスタック開発者", ref_bal: "ディレクター - デジタル新聞: \"Últimas Noticias\"", ref_bac: "プロダクトオーナー - T-Money / Tivane", ref_tv1: "人事部", ref_tv2: "Av. Larco 1679 Trujillo – ペルー", ref_dia: "人事部 - MaxElite", ref_den: "マーケティング責任者 - T-Money / Brenner Vera"
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        // JS de Intersección para animaciones
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach((elem) => {
+                observer.observe(elem);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
